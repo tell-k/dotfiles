@@ -2,45 +2,37 @@
 My Dot Files
 ==============================
 
+bash / tmux / neovim / ghostty / git 向けの個人用 dotfiles。
+
 Initial Setting
 ------------------
 
 ::
 
- $ git clone ssh://hg@bitbucket.org/tell_k/dotfiles
+ $ git clone https://github.com/tell-k/dotfiles
  $ cd dotfiles
  $ make setup
- $ make install_vim_plugins
 
-Optional Setting
--------------------
+管理対象
+------------------
 
-* create dictionary file for php
+* ``.bashrc`` / ``.bash_profile`` / ``.bashrc.d/``
+* ``.tmux.conf``
+* ``.config/nvim/``
+* ``.config/peco/``
+* ``.config/ghostty/``
+* ``.config/git/config`` (XDG 準拠で ``~/.gitconfig`` ではなくこちら)
 
-:: 
- 
- $ make create_php_dict
+vim / screen / mercurial / 各種辞書生成スクリプトは過去の遺物として
+リポジトリ内には残してあるが、 ``scripts/create_symbolic_link.sh`` 内で
+コメントアウトしており現在は利用していない。
 
-* create dictionary file for perl
-
-:: 
- 
- $ make create_perl_dict
-
-Help 
+Help
 -----
 
-:: 
- 
+::
+
  $ make help
- Please use `make <target>' where <target> is one of
- setup               to setup dotfiles.
- install_neobundle   to install neobundle.vim.
- install_vim_plugins to install vim plugins by vundle vim.
- create_symlinks     to create symbolic links.
- remove_symlinks     to remove symbolic links.
- create_php_dict     to create dictionary file for php.
- create_perl_dict    to create dictionary file for perl.
 
 Author
 ----------------------------------

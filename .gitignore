@@ -13,3 +13,12 @@ tags
 .vim/bundle/
 .vim/dict/perl_func.dict
 .vim/dict/php_func.dict
+.vim/.netrwhist
+.vim/view/
+
+# .config 配下はホワイトリスト方式で管理
+.config/*
+!.config/nvim
+!.config/peco
+!.config/ghostty
+!.config/git

@@ -1,0 +1,11 @@
+theme = Belafonte Day
+font-size = 20
+
+keybind = shift+enter=text:\x0d
+keybind = ctrl+enter=text:\x0d
+
+keybind = ¥=text:\\
+
+desktop-notifications = true
+
+minimum-contrast = 1.3
