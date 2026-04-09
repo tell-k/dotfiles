@@ -36,3 +36,4 @@ _apex()  {
 }
 
 complete -F _apex apex
+

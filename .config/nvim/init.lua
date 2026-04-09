@@ -51,7 +51,7 @@ end
 ---- color schema ----
 
 vim.cmd [[
-colorscheme desert
+colorscheme darkblue
 ]]
 
 
@@ -80,4 +80,10 @@ require("lazy").setup({
     version="*",
     dependencies='nvim-tree/nvim-web-devicons' 
   },
+  {
+    'stevearc/oil.nvim',
+    opts = {},
+    -- Optional dependencies
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  }
 })

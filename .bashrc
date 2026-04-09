@@ -27,6 +27,10 @@ esac
 # local settings
 [ -f ~/.dotfiles_local/.bashrc ] && source ~/.dotfiles_local/.bashrc
 
+# Claude Code plugins
+alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin"'
+# alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin"'
+# alias claude='claude'
 
 cd() {
   builtin cd "$@" || return
@@ -34,3 +38,4 @@ cd() {
       (*/public_html) echo "Hello! here is public_html!!!!"
     esac
 }
+export PATH="$HOME/.local/bin:$PATH"
