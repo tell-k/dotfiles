@@ -22,6 +22,7 @@ Initial Setting
 * ``.config/peco/``
 * ``.config/ghostty/``
 * ``.config/git/config`` (XDG 準拠で ``~/.gitconfig`` ではなくこちら)
+* ``.claude/`` (Claude Code グローバル設定。CLAUDE.md / settings.json / hooks / scripts / guideline / 一部 skills)
 
 vim / screen / mercurial / 各種辞書生成スクリプトは過去の遺物として
 リポジトリ内には残してあるが、 ``scripts/create_symbolic_link.sh`` 内で

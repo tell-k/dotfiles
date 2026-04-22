@@ -22,3 +22,16 @@ tags
 !.config/peco
 !.config/ghostty
 !.config/git
+
+# .claude 配下はホワイトリスト方式で管理
+.claude/*
+!.claude/CLAUDE.md
+!.claude/settings.json
+!.claude/hooks
+!.claude/scripts
+!.claude/guideline
+!.claude/skills
+.claude/skills/*
+!.claude/skills/memo-ireru
+!.claude/skills/memo-kirei
+!.claude/skills/update-allowlist

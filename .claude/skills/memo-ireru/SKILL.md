@@ -1,0 +1,58 @@
+---
+name: memo-ireru
+description: URL・メモ・テキストをMEMO.mdにサッと放り込む。後でmemo-kireiで整理する前提の雑投入用。
+user-invocable: true
+allowed-tools: Bash, Read, Edit, Write, AskUserQuestion
+---
+
+# memo-ireru: MEMO.mdに放り込む
+
+URL・メモ・テキストをtodomemoリポジトリのMEMO.mdの末尾に追加する。
+整理はせず、とにかく放り込むだけ。整理は `/memo-kirei` で後からやる。
+
+## 定数
+
+- MEMO_PATH: `~/Work/src/github.com/tell-k/todomemo/MEMO.md`
+
+## 実行手順
+
+### Step 1: 入力の取得
+
+以下のいずれかで入力を受け取る:
+
+1. **スキル呼び出し時の引数がある場合** — そのまま使う
+   - 例: `/memo-ireru https://example.com`
+   - 例: `/memo-ireru GraphRAGについて調べる`
+2. **引数がない場合** — AskUserQuestion で入力を求める
+   ```
+   MEMO.mdに追加する内容を入力してください（URL、メモ、なんでもOK）:
+   ```
+
+### Step 2: 入力の判定と最低限の整形
+
+入力内容を判定して最低限の整形だけ行う:
+
+- **URLが含まれる場合**: そのまま追記（タイトル取得などはしない。それは `/memo-kirei` の仕事）
+- **テキストのみの場合**: そのまま追記
+- **複数行の場合**: そのまま追記
+
+### Step 3: MEMO.mdの末尾に追記
+
+MEMO_PATH を読み込み、末尾に追記する。
+
+追記フォーマット:
+```
+<空行>
+- <入力内容>
+  - 記録: YYYY-MM-DD
+```
+
+日時は追記時点の日付を子要素の箇条書きで記録する。
+余計な整形・分類・見出し付けはしない。放り込むだけ。
+
+### Step 4: 完了報告
+
+追加した内容を簡潔に表示する。
+```
+MEMO.mdに追加しました: <内容の先頭50文字>
+```

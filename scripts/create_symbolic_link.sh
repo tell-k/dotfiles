@@ -27,6 +27,17 @@ ln -fs $SCRIPT_PATH/../.config/ghostty ~/.config/
 mkdir -p ~/.config/git
 ln -fs $SCRIPT_PATH/../.config/git/config ~/.config/git/config
 
+# Claude Code グローバル設定
+mkdir -p ~/.claude/skills
+ln -fs $SCRIPT_PATH/../.claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -fs $SCRIPT_PATH/../.claude/settings.json ~/.claude/settings.json
+ln -fs $SCRIPT_PATH/../.claude/hooks ~/.claude/hooks
+ln -fs $SCRIPT_PATH/../.claude/scripts ~/.claude/scripts
+ln -fs $SCRIPT_PATH/../.claude/guideline ~/.claude/guideline
+ln -fs $SCRIPT_PATH/../.claude/skills/memo-ireru ~/.claude/skills/memo-ireru
+ln -fs $SCRIPT_PATH/../.claude/skills/memo-kirei ~/.claude/skills/memo-kirei
+ln -fs $SCRIPT_PATH/../.claude/skills/update-allowlist ~/.claude/skills/update-allowlist
+
 [ ! -d ~/.dotfiles_private/ ] && mkdir ~/.dotfiles_private
 touch ~/.dotfiles_private/.bashrc
 

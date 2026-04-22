@@ -1,0 +1,238 @@
+{
+  "effortLevel": "max",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
+    "CLAUDE_CODE_NO_FLICKER": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "WebFetch(domain:zenn.dev)",
+      "WebFetch(domain:note.com)",
+      "WebFetch(domain:api.slack.com)",
+      "WebFetch(domain:docs.slack.dev)",
+      "WebFetch(domain:tools.slack.dev)",
+      "WebFetch(domain:www.django-rest-framework.org)",
+      "WebFetch(domain:deno.land)",
+      "WebFetch(domain:support.google.com)",
+      "WebFetch(domain:oraios.github.io)",
+      "Bash(git branch:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git ls-remote:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git reflog:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git mv:*)",
+      "Bash(git rm:*)",
+      "Bash(git tag:*)",
+      "Bash(git worktree:*)",
+      "Bash(git -C:*)",
+      "Bash(git stash:*)",
+      "Bash(git fetch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git remote:*)",
+      "Bash(git reset:*)",
+      "Bash(gh issue:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh api:*)",
+      "Bash(gh repo:*)",
+      "Bash(gh release:*)",
+      "Bash(gh run:*)",
+      "Bash(gh search:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(chmod:*)",
+      "Bash(wc:*)",
+      "Bash(jq:*)",
+      "Bash(sort:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(cat:*)",
+      "Bash(which:*)",
+      "Bash(command -v:*)",
+      "Bash(date:*)",
+      "Bash(ls:*)",
+      "Bash(pwd:*)",
+      "Bash(basename:*)",
+      "Bash(dirname:*)",
+      "Bash(realpath:*)",
+      "Bash(echo:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(xargs:*)",
+      "Bash(tree:*)",
+      "Bash(ln:*)",
+      "Bash(rm:*)",
+      "Bash(test:*)",
+      "Bash(xxd:*)",
+      "Bash(unset:*)",
+      "Bash(open:*)",
+      "Bash(curl:*)",
+      "Bash(bash:*)",
+      "Bash(cd:*)",
+      "Bash(make:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(yarn:*)",
+      "Bash(docker:*)",
+      "Bash(docker compose:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(pip:*)",
+      "Bash(pip3:*)",
+      "Bash(uv:*)",
+      "Bash(uvx:*)",
+      "Bash(deno:*)",
+      "Bash(pytest:*)",
+      "Bash(playwright:*)",
+      "Bash(claude:*)",
+      "Bash(sam:*)",
+      "Bash(aws:*)",
+      "Bash(slack:*)",
+      "Bash(bash --version:*)",
+      "mcp__context7__*",
+      "mcp__markitdown__*",
+      "mcp__drawio__*",
+      "mcp__redmine__*",
+      "mcp__serena__*",
+      "mcp__cloudwatch-logs__*",
+      "mcp__github__*",
+      "mcp__playwright__*",
+      "mcp__tracery__*",
+      "mcp__tracery-*"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf $HOME)",
+      "Bash(rm -rf /Users)",
+      "Bash(rm -rf /System)",
+      "Bash(rm -rf /Library)",
+      "Bash(rm -rf /Applications)",
+      "Bash(rm -rf /Volumes)",
+      "Bash(sudo rm:*)",
+      "Bash(sudo chmod:*)",
+      "Bash(sudo chown:*)",
+      "Bash(sudo chflags:*)",
+      "Bash(mkfs:*)",
+      "Bash(dd if=:*)",
+      "Bash(diskutil eraseDisk:*)",
+      "Bash(diskutil partitionDisk:*)",
+      "Bash(csrutil:*)",
+      "Bash(nvram:*)",
+      "Bash(spctl --master-disable:*)",
+      "Bash(systemsetup:*)",
+      "Bash(sysadminctl:*)",
+      "Bash(fdesetup:*)",
+      "Bash(dscl:*)",
+      "Bash(pmset:*)",
+      "Bash(launchctl unload:*)",
+      "Bash(kill -9 -1:*)",
+      "Bash(killall -9:*)",
+      "Bash(pkill -9:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -fd:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-dangerous-commands.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ghostty-tmux-notify.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ghostty-tmux-notify.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/ghostty-tmux-notify.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/todo-extract-reminder.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__tracery__.*|mcp__plugin_.*tracery__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${HOME}/.claude/scripts/log-tracery-global.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "ralph-loop@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "ruby-lsp@claude-plugins-official": true
+  },
+  "language": "Japanese",
+  "voiceEnabled": true,
+  "skipDangerousModePermissionPrompt": true,
+  "teammateMode": "tmux",
+  "feedbackSurveyState": {
+    "lastShownTime": 1753936177203
+  }
+}

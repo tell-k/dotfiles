@@ -20,3 +20,13 @@ rm -fr ~/.tmux.conf
 rm -fr ~/.config/peco
 rm -fr ~/.config/nvim
 rm -fr ~/.config/ghostty
+
+# Claude Code
+rm -fr ~/.claude/CLAUDE.md
+rm -fr ~/.claude/settings.json
+rm -fr ~/.claude/hooks
+rm -fr ~/.claude/scripts
+rm -fr ~/.claude/guideline
+rm -fr ~/.claude/skills/memo-ireru
+rm -fr ~/.claude/skills/memo-kirei
+rm -fr ~/.claude/skills/update-allowlist
