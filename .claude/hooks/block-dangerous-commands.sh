@@ -75,10 +75,7 @@ DANGEROUS_PATTERNS=(
   'mv /etc/'                    # システム設定の移動
 
   # --- Git の危険操作 ---
-  'git push.*--force.*main'     # main への force push
-  'git push.*--force.*master'   # master への force push
-  'git push.*-f .*main'         # main への force push（短縮形）
-  'git push.*-f .*master'       # master への force push（短縮形）
+  # main/master への force push は is_force_push_to_protected で判定する
   'git reset --hard'            # ハードリセット（作業内容消失）
   'git clean -fd'               # 未追跡ファイル削除
   'git checkout -- \.'          # 全変更の破棄
@@ -117,12 +114,45 @@ DANGEROUS_PATTERNS=(
 # チェック実行
 # ============================================================
 
+# main/master への force push か。push 先の ref だけを見る
+# （コマンド全体に正規表現を当てると、パスやリポジトリ名の "main" にも当たるため）
+is_force_push_to_protected() {
+  local seg
+  # ; && || | ごとに区切り、git push のコマンド単位で判定する
+  while IFS= read -r seg; do
+    # "main" / 'main' のような引用符付きの ref も判定できるよう引用符を外す
+    seg="$(printf '%s' "$seg" | tr -d "\"'")"
+    # git と push の間のグローバルオプション（-C <path>, -c <k=v>, --git-dir=... など）を許す
+    echo "$seg" | grep -qE '(^|[^[:alnum:]_-])git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+push([[:space:]]|$)' || continue
+    # --force / --force-with-lease[=...] / --force-if-includes / -f / -uf / +refspec
+    echo "$seg" | grep -qE '[[:space:]](--force[^[:space:]]*|-[a-zA-Z]*f[a-zA-Z]*|\+[^[:space:]]+)([[:space:]]|$)' || continue
+    # 宛先が main/master（origin main, HEAD:main, +main, refs/heads/main）
+    echo "$seg" | grep -qiE '([[:space:]:+]|refs/heads/)(main|master)([[:space:]]|$)' && return 0
+  done < <(echo "$1" | sed -E 's/(&&|\|\||;|\|)/\n/g')
+  return 1
+}
+
+block() {
+  echo "BLOCKED: 危険なコマンドを検出しました" >&2
+  echo "パターン: $1" >&2
+  echo "コマンド: $COMMAND" >&2
+  [ -n "${2:-}" ] && echo "代替: $2" >&2
+  exit 2
+}
+
+if is_force_push_to_protected "$COMMAND"; then
+  block 'main/master への force push'
+fi
+
 for pattern in "${DANGEROUS_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -qiE "$pattern"; then
-    echo "BLOCKED: 危険なコマンドを検出しました" >&2
-    echo "パターン: $pattern" >&2
-    echo "コマンド: $COMMAND" >&2
-    exit 2
+    hint=''
+    case "$pattern" in
+      'git reset --hard')
+        hint='未コミットの変更を消さない git reset --keep <ref> を使う（変更があれば git が止める）'
+        ;;
+    esac
+    block "$pattern" "$hint"
   fi
 done
 

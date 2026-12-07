@@ -28,6 +28,7 @@ MEMO.md に含まれる未整理URLをタスクリスト形式に整理する。
 ## 日時の扱い
 
 - memo-ireruで記録された `記録: YYYY-MM-DD` は整理後もそのまま残す
+- `優先: digest` の行(`/memo-ireru --pin` が付ける。`/memo-digest` が優先して紹介する印)も、整理後の項目の `記録` の次にそのまま残す
 - 日時情報がないURLは整理実行時の日付を `記録: YYYY-MM-DD` として付与する
 
 ## 分類ルール
@@ -67,6 +68,23 @@ x.comはJavaScriptが必須でWebFetchでは取得できない。以下の手順
    ```
 
 3. タイトルは「記事タイトル by 投稿者名」の形式にする
+
+### note.com のURL（ログイン必須・有料記事含む）
+
+WebFetchでログインページにリダイレクトされる場合、note の公開APIで取得する。
+独自ドメイン（`digital-gov.note.jp`, `blog.tsubotax.com` 等）でも URL 末尾の `n/<key>` 部分をそのまま使える:
+
+```
+curl -s -A "Mozilla/5.0" "https://note.com/api/v3/notes/<key>" | python3 -c "
+import sys,json
+d=json.load(sys.stdin).get('data',{})
+print('Title:', d.get('name'))
+print('User:', d.get('user',{}).get('nickname'))
+print('Body:', (d.get('body') or '')[:300])
+"
+```
+
+タイトルは「記事タイトル by 投稿者名」の形式にする。
 
 ### 短縮URL（t.co 等）
 

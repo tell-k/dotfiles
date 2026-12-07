@@ -23,6 +23,7 @@ URL・メモ・テキストをtodomemoリポジトリのMEMO.mdの末尾に追�
 1. **スキル呼び出し時の引数がある場合** — そのまま使う
    - 例: `/memo-ireru https://example.com`
    - 例: `/memo-ireru GraphRAGについて調べる`
+   - 例: `/memo-ireru --pin https://example.com`(次の `/memo-digest` で優先して紹介する。`--pin` は入力内容から取り除く)
 2. **引数がない場合** — AskUserQuestion で入力を求める
    ```
    MEMO.mdに追加する内容を入力してください（URL、メモ、なんでもOK）:
@@ -36,6 +37,19 @@ URL・メモ・テキストをtodomemoリポジトリのMEMO.mdの末尾に追�
 - **テキストのみの場合**: そのまま追記
 - **複数行の場合**: そのまま追記
 
+### Step 2.5: 重複チェック
+
+入力にURLが含まれる場合、追記前に URL ごとに MEMO_PATH を固定文字列で検索する。
+
+```bash
+grep -nF '<URL>' ~/Work/src/github.com/tell-k/todomemo/MEMO.md
+```
+
+- **ヒットなし**: Step 3 へ進む
+- **ヒットあり**: 追記せず、ヒットした行番号と内容を表示し、AskUserQuestion で「追記する / スキップする」を確認する。スキップなら Step 4 で「既に登録済みのためスキップしました: <行番号>」と報告して終了する
+
+URLを含まないテキストのみの入力は重複チェックしない。
+
 ### Step 3: MEMO.mdの末尾に追記
 
 MEMO_PATH を読み込み、末尾に追記する。
@@ -46,6 +60,16 @@ MEMO_PATH を読み込み、末尾に追記する。
 - <入力内容>
   - 記録: YYYY-MM-DD
 ```
+
+`--pin` が付いていたら、`記録` の次に `優先: digest` の行を足す(この文字列のとおりに書く。`/memo-digest` の `pick_urls.py` が読む):
+```
+<空行>
+- <入力内容>
+  - 記録: YYYY-MM-DD
+  - 優先: digest
+```
+
+`--pin` 付きで Step 2.5 の重複チェックに当たったら、選択肢に「既存の項目に `優先: digest` の行を足す」を加える。
 
 日時は追記時点の日付を子要素の箇条書きで記録する。
 余計な整形・分類・見出し付けはしない。放り込むだけ。
