@@ -21,6 +21,7 @@ Initial Setting
 * ``.config/nvim/``
 * ``.config/peco/``
 * ``.config/ghostty/``
+* ``.config/rex/init.lua`` (Rex terminal)
 * ``.config/git/config`` (XDG 準拠で ``~/.gitconfig`` ではなくこちら)
 * ``.claude/`` (Claude Code グローバル設定。CLAUDE.md / settings.json / hooks / scripts / guideline / 一部 skills)
 

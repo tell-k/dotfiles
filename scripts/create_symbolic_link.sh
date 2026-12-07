@@ -24,6 +24,8 @@ mkdir -p ~/.config
 ln -fs $SCRIPT_PATH/../.config/peco ~/.config/
 ln -fs $SCRIPT_PATH/../.config/nvim ~/.config/
 ln -fs $SCRIPT_PATH/../.config/ghostty ~/.config/
+mkdir -p ~/.config/rex
+ln -fs $SCRIPT_PATH/../.config/rex/init.lua ~/.config/rex/init.lua
 mkdir -p ~/.config/git
 ln -fs $SCRIPT_PATH/../.config/git/config ~/.config/git/config
 

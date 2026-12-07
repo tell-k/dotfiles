@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
+# Claude Code の完了・入力待ち通知
+# Rex 上では Claude Code 本体が OSC 7501 (Program Status) で状態を伝え、
+# Rex が macOS 通知・タブ表示・クリック時のタブ移動を行うので何もしない。
+# Rex 以外のターミナルで動かしたときだけ terminal-notifier で通知する。
 set -euo pipefail
 
 payload="$(cat)"
 
-# Ghosttyが最前面かつ自分のセッションのウィンドウが表示されている場合のみ通知不要
-frontmost="$(osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null || true)"
-tmux_session="$(tmux display-message -p '#S' 2>/dev/null || true)"
-if [ "$frontmost" = "ghostty" ] || [ "$frontmost" = "Ghostty" ]; then
-  if [ -n "$tmux_session" ]; then
-    focused_title="$(osascript -e 'tell application "System Events" to get name of first window of process "ghostty"' 2>/dev/null || true)"
-    case "$focused_title" in
-      "${tmux_session}:"*) exit 0 ;;
-    esac
-  else
-    exit 0
-  fi
+if [ -n "${REX_BLOCK:-}" ]; then
+  exit 0
 fi
 
 event="$(printf '%s' "$payload" | jq -r '.hook_event_name // ""')"
@@ -42,5 +36,4 @@ terminal-notifier \
   -title "$title" \
   -message "$message" \
   -sound Funk \
-  -activate com.mitchellh.ghostty \
   >/dev/null 2>&1

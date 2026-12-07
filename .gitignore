@@ -21,6 +21,7 @@ tags
 !.config/nvim
 !.config/peco
 !.config/ghostty
+!.config/rex
 !.config/git
 
 # .claude 配下はホワイトリスト方式で管理

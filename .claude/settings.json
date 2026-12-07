@@ -1,5 +1,4 @@
 {
-  "effortLevel": "max",
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
@@ -120,8 +119,7 @@
       "mcp__cloudwatch-logs__*",
       "mcp__github__*",
       "mcp__playwright__*",
-      "mcp__tracery__*",
-      "mcp__tracery-*"
+      "mcp__tracery__*"
     ],
     "deny": [
       "Bash(rm -rf /)",
@@ -176,7 +174,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/ghostty-tmux-notify.sh",
+            "command": "~/.claude/hooks/claude-notify.sh",
             "timeout": 10
           }
         ]
@@ -188,7 +186,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/ghostty-tmux-notify.sh",
+            "command": "~/.claude/hooks/claude-notify.sh",
             "timeout": 10
           }
         ]
@@ -199,7 +197,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/ghostty-tmux-notify.sh"
+            "command": "~/.claude/hooks/claude-notify.sh"
           },
           {
             "type": "command",
@@ -220,18 +218,50 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
     "ralph-loop@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true
+    "ruby-lsp@claude-plugins-official": true,
+    "typesafe@typesafe-ai": true,
+    "sentry@claude-plugins-official": true,
+    "slack@slack": true
+  },
+  "extraKnownMarketplaces": {
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    },
+    "slack": {
+      "source": {
+        "source": "github",
+        "repo": "slackapi/slack-skills-plugin"
+      }
+    }
   },
   "language": "Japanese",
-  "voiceEnabled": true,
+  "effortLevel": "medium",
   "skipDangerousModePermissionPrompt": true,
-  "teammateMode": "tmux",
+  "theme": "light",
+  "editorMode": "vim",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true,
   "feedbackSurveyState": {
     "lastShownTime": 1753936177203
   }

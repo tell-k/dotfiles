@@ -20,6 +20,7 @@ rm -fr ~/.tmux.conf
 rm -fr ~/.config/peco
 rm -fr ~/.config/nvim
 rm -fr ~/.config/ghostty
+rm -fr ~/.config/rex/init.lua
 
 # Claude Code
 rm -fr ~/.claude/CLAUDE.md
