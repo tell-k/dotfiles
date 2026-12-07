@@ -28,7 +28,7 @@ esac
 [ -f ~/.dotfiles_local/.bashrc ] && source ~/.dotfiles_local/.bashrc
 
 # Claude Code plugins
-alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin"'
+alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/digesta"'
 # alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin"'
 # alias claude='claude'
 
@@ -39,3 +39,7 @@ cd() {
     esac
 }
 export PATH="$HOME/.local/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/tell_k/.local/bin:$PATH"
