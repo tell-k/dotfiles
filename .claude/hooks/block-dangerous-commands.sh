@@ -127,7 +127,8 @@ is_force_push_to_protected() {
     # --force / --force-with-lease[=...] / --force-if-includes / -f / -uf / +refspec
     echo "$seg" | grep -qE '[[:space:]](--force[^[:space:]]*|-[a-zA-Z]*f[a-zA-Z]*|\+[^[:space:]]+)([[:space:]]|$)' || continue
     # 宛先が main/master（origin main, HEAD:main, +main, refs/heads/main）
-    echo "$seg" | grep -qiE '([[:space:]:+]|refs/heads/)(main|master)([[:space:]]|$)' && return 0
+    # main/master の直後は ref 名に使う文字以外なら何でもよい（main) / main> / main& / `...main` も止める）
+    echo "$seg" | grep -qiE '([[:space:]:+]|refs/heads/)(main|master)([^[:alnum:]_./-]|$)' && return 0
   done < <(echo "$1" | sed -E 's/(&&|\|\||;|\|)/\n/g')
   return 1
 }
