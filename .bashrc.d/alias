@@ -18,3 +18,14 @@ for i in {2..12}; do
   NEW_WINDOWS=${NEW_WINDOWS}"\; new-window -n WORK"${i}
 done
 alias tmuxnew="tmux new-session -n WORK1 "${NEW_WINDOWS}
+
+# tmuxnew の Rex 版: WORK1〜WORK12 のタブを持つセッションを作り、Rex で表示する
+tabnew-rex() {
+  local label="${1:-WORK}" sid i
+  sid="$(rex new "$label" -c "$PWD" --window WORK1)" || return
+  for i in {2..12}; do
+    rex window new -s "$sid" -c "$PWD" --focus=false "WORK$i" >/dev/null || return
+  done
+  # Remote Control がオフなら表示の切り替えだけ失敗する（セッションはできている）
+  rex do session.select session_id="$sid" >/dev/null 2>&1 || echo "created session: $label ($sid)"
+}
