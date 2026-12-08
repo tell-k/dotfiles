@@ -9,6 +9,8 @@ rex.bind("ctrl+z>c", "client.tab.new")
 rex.bind("ctrl+z>n", "client.tab.next")
 rex.bind("ctrl+z>p", "client.tab.previous")
 rex.bind("ctrl+z>,", "client.tab.rename")
+rex.bind("ctrl+z>w", "pane.go_to")
+rex.bind("ctrl+z>s", "session.switch")
 for i = 1, 9 do
   rex.bind("ctrl+z>" .. i, "client.tab.goto", { index = i })
 end
