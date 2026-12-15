@@ -28,15 +28,28 @@ if os.path.exists(global_file):
     files.append(global_file)
 
 # 全プロジェクトの settings.local.json を検索
-# ~/.claude/projects/ 配下のディレクトリから対応するパスを復元
+# ~/.claude/projects/ のディレクトリ名は "/" "." "_" をすべて "-" にしているため、名前からは元のパスに戻せない。
+# 各プロジェクトのセッション記録（*.jsonl）に残っている cwd からパスを取る
 projects_dir = os.path.expanduser("~/.claude/projects/")
 if os.path.isdir(projects_dir):
     for proj_dir in os.listdir(projects_dir):
-        # ディレクトリ名をパスに復元（-を/に変換、先頭の-を/に）
-        real_path = "/" + proj_dir.lstrip("-").replace("-", "/")
-        candidate = os.path.join(real_path, ".claude", "settings.local.json")
-        if os.path.exists(candidate):
-            files.append(candidate)
+        cwds = set()
+        for jl in glob.glob(os.path.join(projects_dir, proj_dir, "*.jsonl")):
+            with open(jl, encoding="utf-8", errors="ignore") as fh:
+                for line in fh:
+                    if '"cwd"' not in line:
+                        continue
+                    try:
+                        cwd = json.loads(line).get("cwd")
+                    except ValueError:
+                        continue
+                    if cwd:
+                        cwds.add(cwd)
+                        break
+        for cwd in cwds:
+            candidate = os.path.join(cwd, ".claude", "settings.local.json")
+            if os.path.exists(candidate):
+                files.append(candidate)
 
 # 重複除去
 files = list(set(files))
