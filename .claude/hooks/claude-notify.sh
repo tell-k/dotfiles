@@ -1,39 +1,56 @@
 #!/usr/bin/env bash
-# Claude Code の完了・入力待ち通知
-# Rex 上では Claude Code 本体が OSC 7501 (Program Status) で状態を伝え、
-# Rex が macOS 通知・タブ表示・クリック時のタブ移動を行うので何もしない。
-# Rex 以外のターミナルで動かしたときだけ terminal-notifier で通知する。
+# Claude Code の完了・入力待ち通知(terminal-notifier)
+# Rex 上では、そのタブを見ているかどうかに関係なく毎回通知し、クリックでそのタブを前面に出す。
+# (Rex 標準の通知は「バックグラウンドのタブ」だけなので、見ているタブでは出ない)
+# 同じタブの通知は -group で置き換わる。
 set -euo pipefail
 
 payload="$(cat)"
+field() { printf '%s' "$payload" | jq -r "$1"; }
 
-if [ -n "${REX_BLOCK:-}" ]; then
+event="$(field '.hook_event_name // ""')"
+
+# Notification の idle_prompt は、Stop の通知から 60 秒後に出る「まだ入力待ち」の再通知なので出さない
+if [ "$event" = "Notification" ] && [ "$(field '.notification_type // ""')" = "idle_prompt" ]; then
   exit 0
 fi
 
-event="$(printf '%s' "$payload" | jq -r '.hook_event_name // ""')"
-title="Claude Code"
-
+# 本文: 改行や連続する空白を 1 つにまとめ、文字単位で 150 字に切る(バイトで切ると日本語が化ける)
+squash='gsub("\\s+"; " ") | if length > 150 then .[0:150] + "…" else . end'
 if [ "$event" = "Stop" ]; then
-  last_msg="$(printf '%s' "$payload" | jq -r '.last_assistant_message // ""' | head -c 200)"
-  if [ -z "$last_msg" ]; then
-    message="応答が完了しました"
-  else
-    message="$last_msg"
-  fi
+  message="$(field ".last_assistant_message // \"\" | $squash")"
+  [ -n "$message" ] || message="応答が完了しました"
+  sound="Glass"
 elif [ "$event" = "PreToolUse" ]; then
-  tool_name="$(printf '%s' "$payload" | jq -r '.tool_name // ""')"
-  if [ "$tool_name" = "AskUserQuestion" ]; then
-    message="質問があります - 入力待ちです"
+  if [ "$(field '.tool_name // ""')" = "AskUserQuestion" ]; then
+    message="$(field ".tool_input.questions[0].question // \"質問があります - 入力待ちです\" | $squash")"
   else
     message="パーミッション許可を求めています"
   fi
+  sound="Funk"
 else
-  message="$(printf '%s' "$payload" | jq -r '.message // "確認が必要です"')"
+  message="$(field ".message // \"確認が必要です\" | $squash")"
+  sound="Funk"
 fi
 
-terminal-notifier \
-  -title "$title" \
-  -message "$message" \
-  -sound Funk \
-  >/dev/null 2>&1
+title="Claude Code"
+subtitle="$(basename "$(field '.cwd // ""')")"
+[ "$event" = "Stop" ] || subtitle="入力待ち${subtitle:+ · $subtitle}"
+
+args=(-title "$title" -subtitle "$subtitle" -message "$message" -sound "$sound")
+
+if [ -n "${REX_BLOCK:-}" ]; then
+  # クリックで、このタブ(Rex の window)を前面に出し、Claude Code のペインにフォーカスする。
+  # -execute は最小限の PATH で動くので、rex は絶対パスで呼ぶ。クライアントは Mac アプリのラベル
+  rex="$(command -v rex || echo /usr/local/bin/rex)"
+  client="${REX_NOTIFY_CLIENT:-mymac}"
+  who="$("$rex" whoami --json 2>/dev/null || echo '{}')"
+  sid="$(printf '%s' "$who" | jq -r '.session_id // ""')"
+  wid="$(printf '%s' "$who" | jq -r '.window_id // ""')"
+  q() { printf '%q' "$1"; }
+  click="$(q "$rex") -C $(q "$client") do session.select session_id=$(q "$sid") window_id=$(q "$wid");"
+  click+=" $(q "$rex") focus $(q "$REX_BLOCK"); open -a Rex"
+  args+=(-group "$REX_BLOCK" -execute "$click")
+fi
+
+terminal-notifier "${args[@]}" >/dev/null 2>&1 || true
