@@ -1,0 +1,23 @@
+#!/bin/bash
+# コミットする内容を gitleaks で検査する。秘密(API キーやトークン)と、非公開の禁止語(案件・顧客の名前など)を探す。
+# 禁止語は公開しないため ~/.dotfiles_private/gitleaks.toml に置く。無ければ gitleaks の既定のルールだけで検査する。
+# make setup で core.hooksPath をこのフォルダにする。一時的に通すなら git commit --no-verify
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks がない。brew install gitleaks で入れる(通すだけなら git commit --no-verify)" >&2
+  exit 1
+fi
+
+args=(git --pre-commit --staged --redact --no-banner --verbose)
+config="$HOME/.dotfiles_private/gitleaks.toml"
+if [ -f "$config" ]; then
+  args+=(--config "$config")
+else
+  echo "pre-commit: $config がないので、gitleaks の既定のルールだけで検査する" >&2
+fi
+
+if ! gitleaks "${args[@]}"; then
+  echo "pre-commit: 秘密か禁止語が見つかったのでコミットを止めた。誤検出なら $config を直す" >&2
+  exit 1
+fi

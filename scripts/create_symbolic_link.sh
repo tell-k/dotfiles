@@ -47,6 +47,9 @@ ln -fs $SCRIPT_PATH/../.codex/hooks.json ~/.codex/hooks.json
 # config.toml は案件のパスを含むので ~/.dotfiles_private/.codex/ で管理する(公開しない)
 [ -f ~/.dotfiles_private/.codex/config.toml ] && ln -fs ~/.dotfiles_private/.codex/config.toml ~/.codex/config.toml
 
+# コミット前に gitleaks で秘密と非公開の禁止語(~/.dotfiles_private/gitleaks.toml)を検査する
+git -C $SCRIPT_PATH/.. config core.hooksPath scripts/git-hooks
+
 [ ! -d ~/.dotfiles_private/ ] && mkdir ~/.dotfiles_private
 touch ~/.dotfiles_private/.bashrc
 
