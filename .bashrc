@@ -43,3 +43,17 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/tell_k/.local/bin:$PATH"
+
+# Rex: タブ名を「W<タブ番号>:<今のディレクトリ名>」にする（ディレクトリが変わったときだけ更新）
+__rex_tab_title() {
+  [ -n "${REX_BLOCK:-}" ] || return
+  [ "$PWD" = "${__rex_last_pwd:-}" ] && return
+  __rex_last_pwd=$PWD
+  local w i
+  w=$(rex block inspect "$REX_BLOCK" --json 2>/dev/null | jq -r .block.window_id) || return
+  i=$(rex window ls --json 2>/dev/null | jq -r --arg w "$w" '[.windows[].window_id] | index($w) + 1')
+  rex window rename "W${i}:${PWD##*/}" >/dev/null 2>&1
+}
+if command -v rex >/dev/null && command -v jq >/dev/null; then
+  PROMPT_COMMAND="__rex_tab_title${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+fi

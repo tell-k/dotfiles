@@ -16,6 +16,7 @@ for i = 1, 9 do
 end
 rex.bind("ctrl+z>z", "pane.zoom")
 rex.bind("ctrl+z>[", "pane.copy_mode.enter")
+rex.bind("ctrl+z>]", "pane.paste")
 rex.bind("ctrl+z>h", "pane.focus.left")
 rex.bind("ctrl+z>j", "pane.focus.down")
 rex.bind("ctrl+z>k", "pane.focus.up")
