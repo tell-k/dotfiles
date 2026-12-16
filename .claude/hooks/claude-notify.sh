@@ -48,8 +48,9 @@ if [ -n "${REX_BLOCK:-}" ]; then
     active="$("$rex" api call -s "$REX_BLOCK" session.view 2>/dev/null | jq -r '.active_window_id // ""' || true)"
     [ -z "$wid" ] || [ "$active" != "$wid" ] || exit 0
   fi
-  # OSC 777 は「notify;題;本文」。区切りの ; と、制御文字(ESC や BEL が入るとシーケンスが壊れる)を除く
-  clean() { printf '%s' "$1" | tr -d '\000-\037\177' | sed 's/;/；/g'; }
+  # OSC 777 は「notify;題;本文」。区切りの ; と、制御文字を除く。
+  # C0(ESC・BEL など)と DEL に加え、UTF-8 で 2 バイトになる C1(U+0080〜U+009F。ST や CSI として扱う端末がある)も消す
+  clean() { printf '%s' "$1" | perl -CSD -pe 's/[\x{0}-\x{1f}\x{7f}-\x{9f}]//g; s/;/\x{ff1b}/g'; }
   seq="$(printf '\033]777;notify;%s;%s\007' "$(clean "Claude Code · $subtitle")" "$(clean "$message")")"
   jq -nc --arg seq "$seq" '{terminalSequence: $seq}'
   exit 0
