@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Claude Code の完了・入力待ち通知(terminal-notifier)
-# Rex 上では、そのタブを見ているかどうかに関係なく毎回通知し、クリックでそのタブを前面に出す。
-# (Rex 標準の通知は「バックグラウンドのタブ」だけなので、見ているタブでは出ない)
+# Rex 上では、Rex が最前面でそのタブを表示しているとき以外は毎回通知し、クリックでそのタブを前面に出す。
+# (Rex 標準の macOS 通知はオフにしてある。2026-12-16)
 # 同じタブの通知は -group で置き換わる。
 set -euo pipefail
 
@@ -47,6 +47,12 @@ if [ -n "${REX_BLOCK:-}" ]; then
   who="$("$rex" whoami --json 2>/dev/null || echo '{}')"
   sid="$(printf '%s' "$who" | jq -r '.session_id // ""')"
   wid="$(printf '%s' "$who" | jq -r '.window_id // ""')"
+  # Rex が最前面で、このタブを表示しているときは通知しない(画面で見えているので)
+  front="$(lsappinfo info -only name "$(lsappinfo front)" 2>/dev/null || true)"
+  if [[ "$front" == *'"Rex"'* ]] && [ -n "$wid" ]; then
+    active="$("$rex" api call -s "$REX_BLOCK" session.view 2>/dev/null | jq -r '.active_window_id // ""' || true)"
+    [ "$active" != "$wid" ] || exit 0
+  fi
   q() { printf '%q' "$1"; }
   click="$(q "$rex") -C $(q "$client") do session.select session_id=$(q "$sid") window_id=$(q "$wid");"
   click+=" $(q "$rex") focus $(q "$REX_BLOCK"); open -a Rex"
