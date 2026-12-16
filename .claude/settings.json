@@ -155,7 +155,13 @@
       "Bash(git push -f:*)",
       "Bash(git reset --hard:*)",
       "Bash(git clean -fd:*)"
-    ]
+    ],
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "todo-sagasu": "off",
+    "todo-seiri": "off",
+    "update-allowlist": "off"
   },
   "hooks": {
     "PreToolUse": [
@@ -233,12 +239,14 @@
   },
   "enabledPlugins": {
     "ralph-loop@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true,
-    "typesafe@typesafe-ai": true,
+    "ruby-lsp@claude-plugins-official": false,
+    "typesafe@typesafe-ai": false,
     "sentry@claude-plugins-official": true,
-    "slack@slack": true
+    "slack@slack": true,
+    "q23@inline": false,
+    "cowork-plugin-management@synced": false
   },
   "extraKnownMarketplaces": {
     "typesafe-ai": {
@@ -251,6 +259,12 @@
       "source": {
         "source": "github",
         "repo": "slackapi/slack-skills-plugin"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
       }
     }
   },
