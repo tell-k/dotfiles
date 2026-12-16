@@ -31,3 +31,7 @@ rm -fr ~/.claude/guideline
 rm -fr ~/.claude/skills/memo-ireru
 rm -fr ~/.claude/skills/memo-kirei
 rm -fr ~/.claude/skills/update-allowlist
+
+# Codex
+rm -fr ~/.codex/AGENTS.md
+rm -fr ~/.codex/hooks.json
