@@ -50,7 +50,7 @@ if [ -n "${REX_BLOCK:-}" ]; then
   fi
   # OSC 777 は「notify;題;本文」。区切りの ; と、制御文字を除く。
   # C0(ESC・BEL など)と DEL に加え、UTF-8 で 2 バイトになる C1(U+0080〜U+009F。ST や CSI として扱う端末がある)も消す
-  clean() { printf '%s' "$1" | perl -CSD -pe 's/[\x{0}-\x{1f}\x{7f}-\x{9f}]//g; s/;/\x{ff1b}/g'; }
+  clean() { jq -rn --arg s "$1" '$s | gsub("[\u0000-\u001f\u007f-\u009f]"; "") | gsub(";"; "；")'; }
   seq="$(printf '\033]777;notify;%s;%s\007' "$(clean "Claude Code · $subtitle")" "$(clean "$message")")"
   jq -nc --arg seq "$seq" '{terminalSequence: $seq}'
   exit 0
