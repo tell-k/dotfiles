@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Claude Code の完了・入力待ち通知(terminal-notifier)
-# Rex 上では、Rex が最前面でそのタブを表示しているとき以外は毎回通知し、クリックでそのタブを前面に出す。
-# (Rex 標準の macOS 通知はオフにしてある。2026-12-16)
-# 同じタブの通知は -group で置き換わる。
+# Claude Code の完了・入力待ち通知
+# Rex 上: hook の出力 terminalSequence で OSC 777 を返し、Claude Code にターミナルへ書かせる。
+#   Rex が自分の通知(アイコンは Rex、クリックでそのタブに移る)として出す。音も Rex に任せる。
+#   Rex が最前面でそのタブを表示しているときは出さない(画面で見えているので)。
+#   (Rex の設定: 状態の通知 Show System Notifications はオフ、Terminal Notifications はオン。2026-12-16)
+# Rex 以外: terminal-notifier で通知し、afplay で小さめの音を鳴らす。
 set -euo pipefail
 
 payload="$(cat)"
+
 field() { printf '%s' "$payload" | jq -r "$1"; }
 
 event="$(field '.hook_event_name // ""')"
@@ -33,33 +36,25 @@ else
   sound="Funk"
 fi
 
-title="Claude Code"
 subtitle="$(basename "$(field '.cwd // ""')")"
 [ "$event" = "Stop" ] || subtitle="入力待ち${subtitle:+ · $subtitle}"
 
-# 音は通知に付けず afplay で鳴らす(terminal-notifier の -sound は音量を変えられない)。音量は 0〜1、既定 0.15
-args=(-title "$title" -subtitle "$subtitle" -message "$message")
-
 if [ -n "${REX_BLOCK:-}" ]; then
-  # クリックで、このタブ(Rex の window)を前面に出し、Claude Code のペインにフォーカスする。
-  # -execute は最小限の PATH で動くので、rex は絶対パスで呼ぶ。クライアントは Mac アプリのラベル
   rex="$(command -v rex || echo /usr/local/bin/rex)"
-  client="${REX_NOTIFY_CLIENT:-mymac}"
-  who="$("$rex" whoami --json 2>/dev/null || echo '{}')"
-  sid="$(printf '%s' "$who" | jq -r '.session_id // ""')"
-  wid="$(printf '%s' "$who" | jq -r '.window_id // ""')"
-  # Rex が最前面で、このタブを表示しているときは通知しない(画面で見えているので)
+  # Rex が最前面で、このタブを表示しているときは通知しない
   front="$(lsappinfo info -only name "$(lsappinfo front)" 2>/dev/null || true)"
-  if [[ "$front" == *'"Rex"'* ]] && [ -n "$wid" ]; then
+  if [[ "$front" == *'"Rex"'* ]]; then
+    wid="$("$rex" whoami --json 2>/dev/null | jq -r '.window_id // ""' || true)"
     active="$("$rex" api call -s "$REX_BLOCK" session.view 2>/dev/null | jq -r '.active_window_id // ""' || true)"
-    [ "$active" != "$wid" ] || exit 0
+    [ -z "$wid" ] || [ "$active" != "$wid" ] || exit 0
   fi
-  q() { printf '%q' "$1"; }
-  click="$(q "$rex") -C $(q "$client") do session.select session_id=$(q "$sid") window_id=$(q "$wid");"
-  click+=" $(q "$rex") focus $(q "$REX_BLOCK"); open -a Rex"
-  args+=(-group "$REX_BLOCK" -execute "$click")
+  # OSC 777 は「notify;題;本文」。区切りの ; と、制御文字(ESC や BEL が入るとシーケンスが壊れる)を除く
+  clean() { printf '%s' "$1" | tr -d '\000-\037\177' | sed 's/;/；/g'; }
+  seq="$(printf '\033]777;notify;%s;%s\007' "$(clean "Claude Code · $subtitle")" "$(clean "$message")")"
+  jq -nc --arg seq "$seq" '{terminalSequence: $seq}'
+  exit 0
 fi
 
-terminal-notifier "${args[@]}" >/dev/null 2>&1 || true
-# 終わるのを待たない(hook を止めない)
+# Rex 以外: terminal-notifier。-sound は音量を変えられないので、音は afplay で鳴らす(既定 0.15)
+terminal-notifier -title "Claude Code" -subtitle "$subtitle" -message "$message" >/dev/null 2>&1 || true
 nohup afplay -v "${CLAUDE_NOTIFY_VOLUME:-0.15}" "/System/Library/Sounds/$sound.aiff" >/dev/null 2>&1 &
