@@ -31,6 +31,7 @@ rm -fr ~/.claude/guideline
 rm -fr ~/.claude/skills/memo-ireru
 rm -fr ~/.claude/skills/memo-kirei
 rm -fr ~/.claude/skills/update-allowlist
+rm -fr ~/.claude/skills/update-gitleaks-terms
 
 # Codex
 rm -fr ~/.codex/AGENTS.md

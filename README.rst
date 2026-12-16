@@ -41,6 +41,8 @@ Initial Setting
   ``make setup`` で ``core.hooksPath`` をこのフォルダにする。 ``brew install gitleaks`` が要る
 * push のとき: GitHub の secret scanning とプッシュ保護
 * 全履歴を検査するときは ``gitleaks git --config ~/.dotfiles_private/gitleaks.toml --redact .``
+* 禁止語の更新: Claude Code の skill ``/update-gitleaks-terms`` (手元のリポジトリから候補を抜き出し、
+  ``~/.dotfiles_private/gitleaks.toml`` に足して、全履歴を検査し直す)
 
 vim / screen / mercurial / 各種辞書生成スクリプトは過去の遺物として
 リポジトリ内には残してあるが、 ``scripts/create_symbolic_link.sh`` 内で
