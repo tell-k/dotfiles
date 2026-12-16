@@ -37,7 +37,8 @@ title="Claude Code"
 subtitle="$(basename "$(field '.cwd // ""')")"
 [ "$event" = "Stop" ] || subtitle="入力待ち${subtitle:+ · $subtitle}"
 
-args=(-title "$title" -subtitle "$subtitle" -message "$message" -sound "$sound")
+# 音は通知に付けず afplay で鳴らす(terminal-notifier の -sound は音量を変えられない)。音量は 0〜1、既定 0.15
+args=(-title "$title" -subtitle "$subtitle" -message "$message")
 
 if [ -n "${REX_BLOCK:-}" ]; then
   # クリックで、このタブ(Rex の window)を前面に出し、Claude Code のペインにフォーカスする。
@@ -60,3 +61,5 @@ if [ -n "${REX_BLOCK:-}" ]; then
 fi
 
 terminal-notifier "${args[@]}" >/dev/null 2>&1 || true
+# 終わるのを待たない(hook を止めない)
+nohup afplay -v "${CLAUDE_NOTIFY_VOLUME:-0.15}" "/System/Library/Sounds/$sound.aiff" >/dev/null 2>&1 &
