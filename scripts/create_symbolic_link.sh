@@ -40,10 +40,12 @@ ln -fs $SCRIPT_PATH/../.claude/skills/memo-ireru ~/.claude/skills/memo-ireru
 ln -fs $SCRIPT_PATH/../.claude/skills/memo-kirei ~/.claude/skills/memo-kirei
 ln -fs $SCRIPT_PATH/../.claude/skills/update-allowlist ~/.claude/skills/update-allowlist
 
-# Codex グローバル設定(config.toml は案件のパスや Codex が書き換える状態を含むので管理しない)
+# Codex グローバル設定
 mkdir -p ~/.codex
 ln -fs $SCRIPT_PATH/../.codex/AGENTS.md ~/.codex/AGENTS.md
 ln -fs $SCRIPT_PATH/../.codex/hooks.json ~/.codex/hooks.json
+# config.toml は案件のパスを含むので ~/.dotfiles_private/.codex/ で管理する(公開しない)
+[ -f ~/.dotfiles_private/.codex/config.toml ] && ln -fs ~/.dotfiles_private/.codex/config.toml ~/.codex/config.toml
 
 [ ! -d ~/.dotfiles_private/ ] && mkdir ~/.dotfiles_private
 touch ~/.dotfiles_private/.bashrc

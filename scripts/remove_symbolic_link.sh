@@ -35,3 +35,4 @@ rm -fr ~/.claude/skills/update-allowlist
 # Codex
 rm -fr ~/.codex/AGENTS.md
 rm -fr ~/.codex/hooks.json
+if [ -L ~/.codex/config.toml ]; then rm -f ~/.codex/config.toml; fi
