@@ -40,6 +40,8 @@ ln -fs $SCRIPT_PATH/../.claude/skills/memo-ireru ~/.claude/skills/memo-ireru
 ln -fs $SCRIPT_PATH/../.claude/skills/memo-kirei ~/.claude/skills/memo-kirei
 ln -fs $SCRIPT_PATH/../.claude/skills/update-allowlist ~/.claude/skills/update-allowlist
 ln -fs $SCRIPT_PATH/../.claude/skills/update-gitleaks-terms ~/.claude/skills/update-gitleaks-terms
+# 別のサブスクリプション用の設定ディレクトリ ~/.claude-ut(エイリアス claude-ut)
+$SCRIPT_PATH/create_claude_profile.sh ut
 
 # Codex グローバル設定
 mkdir -p ~/.codex

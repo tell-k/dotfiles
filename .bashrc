@@ -29,6 +29,8 @@ esac
 
 # Claude Code plugins
 alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/digesta"'
+# 別のサブスクリプション用。設定は ~/.claude と共有する(scripts/create_claude_profile.sh)
+alias claude-ut='CLAUDE_CONFIG_DIR="$HOME/.claude-ut" claude'
 # alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin"'
 # alias claude='claude'
 
