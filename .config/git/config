@@ -1,7 +1,6 @@
 [user]
   name = tell-k
-  email = tell-k@beproud.jp
-  # email = ffk2005@gmail.com
+  email = ffk2005@gmail.com
 
 [color]
   ui = auto
@@ -49,3 +48,7 @@
 [i18n]
 	logOutputEncoding = utf-8
 	commitEncoding = utf-8
+
+# 公開しない設定（会社ごとのメールアドレスなど）。ファイルがなければ無視される
+[include]
+  path = ~/.dotfiles_private/.config/git/config
