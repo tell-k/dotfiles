@@ -28,7 +28,7 @@ esac
 [ -f ~/.dotfiles_local/.bashrc ] && source ~/.dotfiles_local/.bashrc
 
 # Claude Code plugins
-alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/digesta"'
+alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-yare-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin" --plugin-dir="$HOME/Work/src/github.com/beproud/claude-q23-plugin" --plugin-dir="$HOME/Work/src/github.com/tell-k/digesta" --plugin-dir="$HOME/Work/src/github.com/tell-k/sciolist"'
 # 別のサブスクリプション用。設定は ~/.claude と共有する(scripts/create_claude_profile.sh)
 alias claude-ut='CLAUDE_CONFIG_DIR="$HOME/.claude-ut" claude'
 # alias claude='command claude --plugin-dir="$HOME/Work/src/github.com/tell-k/claude-rev-plugin"'
