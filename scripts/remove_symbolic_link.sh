@@ -32,6 +32,10 @@ rm -fr ~/.claude/skills/memo-ireru
 rm -fr ~/.claude/skills/memo-kirei
 rm -fr ~/.claude/skills/update-allowlist
 rm -fr ~/.claude/skills/update-gitleaks-terms
+for skill in ~/.dotfiles_private/.claude/skills/*/; do
+  link=~/.claude/skills/"$(basename "$skill")"
+  if [ -L "$link" ]; then rm -f "$link"; fi
+done
 
 # Codex
 rm -fr ~/.codex/AGENTS.md

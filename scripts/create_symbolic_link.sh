@@ -40,6 +40,10 @@ ln -fs $SCRIPT_PATH/../.claude/skills/memo-ireru ~/.claude/skills/memo-ireru
 ln -fs $SCRIPT_PATH/../.claude/skills/memo-kirei ~/.claude/skills/memo-kirei
 ln -fs $SCRIPT_PATH/../.claude/skills/update-allowlist ~/.claude/skills/update-allowlist
 ln -fs $SCRIPT_PATH/../.claude/skills/update-gitleaks-terms ~/.claude/skills/update-gitleaks-terms
+# 公開しない skill は、~/.dotfiles_private/.claude/skills/ で管理する
+for skill in ~/.dotfiles_private/.claude/skills/*/; do
+  [ -d "$skill" ] && ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
+done
 # 別のサブスクリプション用の設定ディレクトリ ~/.claude-ut(エイリアス claude-ut)
 $SCRIPT_PATH/create_claude_profile.sh ut
 
