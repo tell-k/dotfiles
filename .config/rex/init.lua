@@ -77,13 +77,11 @@ rex.set("resume.trust.nvim", {
 })
 -- Codex は自分では報告せず、フックも端末の外 (app-server) で動くので報告に使えない。
 -- 動いている codex を Rex に見つけてもらい、同じディレクトリの最新のセッションを開き直す。
--- run は起動時のフラグを引き継がないので、--yolo の有無でルールを分ける。
-local yolo = { ["--yolo"] = "keep" }
+-- --yolo は引き継がない。--last は最後のセッションを開くだけなので、--yolo なしで使っていた
+-- 別のセッションが、確認なしで動く状態で開くことがある。必要なときは自分で付け直す。
+local yolo = { ["--yolo"] = "drop" }
 rex.set("resume.trust.codex_new", {
-  command = { "codex" }, run = { "codex", "resume", "--last" }, detect = true, dir = "~/Work",
-})
-rex.set("resume.trust.codex_new_yolo", {
-  command = { "codex", "--yolo" }, run = { "codex", "resume", "--last", "--yolo" }, detect = true, dir = "~/Work",
+  command = { "codex" }, run = { "codex", "resume", "--last" }, flags = yolo, detect = true, dir = "~/Work",
 })
 -- 開き直した codex resume ... も、次の再起動で見つけられるようにする
 rex.set("resume.trust.codex_last", {
