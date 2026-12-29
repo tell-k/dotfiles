@@ -51,4 +51,5 @@
 
 # 公開しない設定（会社ごとのメールアドレスなど）。ファイルがなければ無視される
 [include]
-  path = ~/.dotfiles_private/.config/git/config
+  # 本体は ~/.dotfiles_private/.config/git/config。直したら make create_symlinks でコピーし直す
+  path = ~/.config/git/config.private

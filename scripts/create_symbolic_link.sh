@@ -2,6 +2,20 @@
 
 . $(cd $(dirname $0) && pwd)/env.sh
 
+# 公開しない設定と SSH の鍵は、本体を Dropbox に置いてリンクする
+# (Dropbox 側の2つのフォルダは、Finder で「オフラインアクセスを許可」にしておく)
+link_dropbox() {
+  if [ ! -d "$1" ]; then
+    echo "skip: $1 がない(Dropbox の同期が終わってから、もう一度実行する)" >&2
+  elif [ -e "$2" ] && [ ! -L "$2" ]; then
+    echo "skip: $2 はリンクではない。中身を確かめて、どけてから、もう一度実行する" >&2
+  else
+    ln -sfn "$1" "$2"
+  fi
+}
+link_dropbox ~/Dropbox/dotfiles_private ~/.dotfiles_private
+link_dropbox ~/Dropbox/keys ~/.ssh
+
 # vim は nvim に移行済みのため無効化
 # ln -fs $SCRIPT_PATH/../.vim/  ~/
 # ln -fs $SCRIPT_PATH/../.vimrc ~/
@@ -28,6 +42,8 @@ mkdir -p ~/.config/rex
 ln -fs $SCRIPT_PATH/../.config/rex/init.lua ~/.config/rex/init.lua
 mkdir -p ~/.config/git
 ln -fs $SCRIPT_PATH/../.config/git/config ~/.config/git/config
+# launchd の処理は Dropbox の中を読めず、git ごと失敗する。これだけはリンクでなくコピーにする
+[ -f ~/.dotfiles_private/.config/git/config ] && cp ~/.dotfiles_private/.config/git/config ~/.config/git/config.private
 
 # Claude Code グローバル設定
 mkdir -p ~/.claude/skills
@@ -56,9 +72,6 @@ ln -fs $SCRIPT_PATH/../.codex/hooks.json ~/.codex/hooks.json
 
 # コミット前に gitleaks で秘密と非公開の禁止語(~/.dotfiles_private/gitleaks.toml)を検査する
 git -C $SCRIPT_PATH/.. config core.hooksPath scripts/git-hooks
-
-[ ! -d ~/.dotfiles_private/ ] && mkdir ~/.dotfiles_private
-touch ~/.dotfiles_private/.bashrc
 
 [ ! -d ~/.dotfiles_local/ ] && mkdir ~/.dotfiles_local
 touch ~/.dotfiles_local/.bashrc
