@@ -6,7 +6,7 @@ pcd() {
     fi
 }
 if which peco >& /dev/null && [[ -t 1 ]]; then
-  bind -x '"\C-f":pcd'
+  bind '"\C-f":"\C-a\C-k pcd\n"'
 fi
 
 # http://qiita.com/omega999/items/8717c1b9d8bc10596d67
