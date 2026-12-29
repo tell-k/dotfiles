@@ -2,7 +2,8 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1"
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "DISABLE_AUTOUPDATER": "1"
   },
   "attribution": {
     "commit": "",
@@ -246,7 +247,9 @@
     "sentry@claude-plugins-official": true,
     "slack@slack": true,
     "q23@inline": false,
-    "cowork-plugin-management@synced": false
+    "cowork-plugin-management@synced": false,
+    "frontend-design@claude-plugins-official": true,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
     "typesafe-ai": {
@@ -266,6 +269,12 @@
         "source": "github",
         "repo": "anthropics/skills"
       }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
     }
   },
   "language": "Japanese",
@@ -278,5 +287,6 @@
   "voiceEnabled": true,
   "feedbackSurveyState": {
     "lastShownTime": 1753936177203
-  }
+  },
+  "model": "fable"
 }
