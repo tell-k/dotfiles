@@ -6,8 +6,7 @@ rex.bind("ctrl+z>r", "client.config.reload")
 rex.bind("ctrl+z>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+z>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+z>c", "client.tab.new")
-rex.bind("ctrl+z>n", "client.tab.next")
-rex.bind("ctrl+z>p", "client.tab.previous")
+-- ctrl+z>n / ctrl+z>p は下の session_tab_cycle で定義する
 rex.bind("ctrl+z>,", "client.tab.rename")
 rex.bind("ctrl+z>w", "pane.go_to")
 rex.bind("ctrl+z>s", "session.switch")
@@ -38,6 +37,40 @@ rex.action{
     if n then goto_session_tab(ctx.session_id, n) end
   end,
 }
+
+-- 今のセッションの中だけで、次 / 前のタブに循環して移る
+-- (client.tab.next / previous はセッションをまたぐため)
+local function cycle_session_tab(ctx, delta)
+  local view = rex.call("session.view", { session_id = ctx.session_id })
+  local windows = view and view.windows
+  if not windows or #windows == 0 then return end
+  -- 今のタブは、キーを押したペイン (ctx.block_id) を含むタブ。見つからなければサーバー側の active
+  local current
+  for i, w in ipairs(windows) do
+    for _, layer in ipairs(w.layers or {}) do
+      for _, b in ipairs(layer.blocks or {}) do
+        if b.block_id == ctx.block_id then current = i end
+      end
+    end
+  end
+  if not current then
+    for i, w in ipairs(windows) do
+      if w.window_id == view.active_window_id then current = i end
+    end
+  end
+  if not current then return end
+  goto_session_tab(ctx.session_id, (current - 1 + delta) % #windows + 1)
+end
+
+rex.action{
+  name = "session_tab_cycle",
+  title = "Next / Previous Tab in Session",
+  args = { delta = "integer" },
+  run = function(ctx, args) cycle_session_tab(ctx, args.delta) end,
+}
+
+rex.bind("ctrl+z>n", "session_tab_cycle", { delta = 1 })
+rex.bind("ctrl+z>p", "session_tab_cycle", { delta = -1 })
 
 for i = 1, 9 do
   rex.bind("ctrl+z>" .. i, "session_tab", { index = i })
