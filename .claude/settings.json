@@ -284,5 +284,9 @@
   "feedbackSurveyState": {
     "lastShownTime": 1753936177203
   },
-  "model": "fable"
+  "model": "fable",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/statusline.sh"
+  }
 }
