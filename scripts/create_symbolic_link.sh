@@ -74,7 +74,7 @@ ln -fs $SCRIPT_PATH/../.codex/hooks.json ~/.codex/hooks.json
 # config.toml は案件のパスを含むので ~/.dotfiles_private/.codex/ で管理する(公開しない)
 [ -f ~/.dotfiles_private/.codex/config.toml ] && ln -fs ~/.dotfiles_private/.codex/config.toml ~/.codex/config.toml
 
-# Antigravity CLI(agy)グローバル設定。.claude/CLAUDE.md を agy 向けに書き換えた写しなので、片方を直したらもう片方も直す
+# Antigravity CLI(agy)グローバル設定。AGENTS.md は Codex と同じく .claude/CLAUDE.md へのリンク
 mkdir -p ~/.gemini/config
 ln -fs $SCRIPT_PATH/../.gemini/config/AGENTS.md ~/.gemini/config/AGENTS.md
 

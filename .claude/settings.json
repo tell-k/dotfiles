@@ -5,10 +5,6 @@
     "CLAUDE_CODE_NO_FLICKER": "1",
     "DISABLE_AUTOUPDATER": "1"
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
   "permissions": {
     "allow": [
       "Read",
