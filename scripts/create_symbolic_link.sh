@@ -57,8 +57,12 @@ ln -fs $SCRIPT_PATH/../.claude/skills/memo-kirei ~/.claude/skills/memo-kirei
 ln -fs $SCRIPT_PATH/../.claude/skills/update-allowlist ~/.claude/skills/update-allowlist
 ln -fs $SCRIPT_PATH/../.claude/skills/update-gitleaks-terms ~/.claude/skills/update-gitleaks-terms
 # 公開しない skill は、~/.dotfiles_private/.claude/skills/ で管理する
+# ~/.agents/skills は Codex と Antigravity CLI(agy)が読む
+mkdir -p ~/.agents/skills
 for skill in ~/.dotfiles_private/.claude/skills/*/; do
-  [ -d "$skill" ] && ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
+  [ -d "$skill" ] || continue
+  ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
+  ln -sfn "${skill%/}" ~/.agents/skills/"$(basename "$skill")"
 done
 # 別のサブスクリプション用の設定ディレクトリ ~/.claude-ut(エイリアス claude-ut)
 $SCRIPT_PATH/create_claude_profile.sh ut
@@ -69,6 +73,10 @@ ln -fs $SCRIPT_PATH/../.codex/AGENTS.md ~/.codex/AGENTS.md
 ln -fs $SCRIPT_PATH/../.codex/hooks.json ~/.codex/hooks.json
 # config.toml は案件のパスを含むので ~/.dotfiles_private/.codex/ で管理する(公開しない)
 [ -f ~/.dotfiles_private/.codex/config.toml ] && ln -fs ~/.dotfiles_private/.codex/config.toml ~/.codex/config.toml
+
+# Antigravity CLI(agy)グローバル設定。.claude/CLAUDE.md を agy 向けに書き換えた写しなので、片方を直したらもう片方も直す
+mkdir -p ~/.gemini/config
+ln -fs $SCRIPT_PATH/../.gemini/config/AGENTS.md ~/.gemini/config/AGENTS.md
 
 # コミット前に gitleaks で秘密と非公開の禁止語(~/.dotfiles_private/gitleaks.toml)を検査する
 git -C $SCRIPT_PATH/.. config core.hooksPath scripts/git-hooks

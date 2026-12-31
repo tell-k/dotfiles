@@ -33,11 +33,15 @@ rm -fr ~/.claude/skills/memo-kirei
 rm -fr ~/.claude/skills/update-allowlist
 rm -fr ~/.claude/skills/update-gitleaks-terms
 for skill in ~/.dotfiles_private/.claude/skills/*/; do
-  link=~/.claude/skills/"$(basename "$skill")"
-  if [ -L "$link" ]; then rm -f "$link"; fi
+  for link in ~/.claude/skills/"$(basename "$skill")" ~/.agents/skills/"$(basename "$skill")"; do
+    if [ -L "$link" ]; then rm -f "$link"; fi
+  done
 done
 
 # Codex
 rm -fr ~/.codex/AGENTS.md
 rm -fr ~/.codex/hooks.json
 if [ -L ~/.codex/config.toml ]; then rm -f ~/.codex/config.toml; fi
+
+# Antigravity CLI(agy)
+if [ -L ~/.gemini/config/AGENTS.md ]; then rm -f ~/.gemini/config/AGENTS.md; fi
