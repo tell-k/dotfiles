@@ -28,7 +28,7 @@ for v in dir model effort five_pct five_reset seven_pct seven_reset pr_num pr_st
 done
 
 # 背景色を 1 行の端まで敷く。途中で \033[0m を使うと背景も消えるので、文字色だけを戻す
-bg=$'\033[48;5;237m' fg=$'\033[38;5;252m' dim=$'\033[38;5;245m'
+bg=$'\033[48;5;240m' fg=$'\033[38;5;252m' dim=$'\033[38;5;249m'
 cyan=$'\033[38;5;80m' yellow=$'\033[38;5;221m' green=$'\033[38;5;114m' red=$'\033[38;5;203m'
 reset=$'\033[0m'
 
@@ -81,7 +81,7 @@ pad=$(( width - ${#plain} - 2 ))
 # 上下に 1/4 行ずつの余白を足す。上は帯と同じ色の ▂ (下 1/4 のブロック) を並べる。
 # 上 1/4 のブロック文字は無いので、下は ▆ (下 3/4) を反転表示して、上 1/4 だけ帯の色にする
 printf -v fill '%*s' "$width" ''
-barfg=$'\033[38;5;237m'
+barfg=$'\033[38;5;240m'
 printf '%s%s%s\n' "$barfg" "${fill// /▂}" "$reset"
 printf '%s %s%*s %s\n' "$bg" "$line" "$pad" "" "$reset"
 printf '%s\033[7m%s%s\n' "$barfg" "${fill// /▆}" "$reset"
